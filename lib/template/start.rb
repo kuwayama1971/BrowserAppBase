@@ -1,9 +1,13 @@
 #!/usr/bin/env ruby
 # -*- coding: utf-8 -*-
+
+# Fix encoding issues (e.g., "invalid byte sequence in US-ASCII") by defaulting to UTF-8
+Encoding.default_external = Encoding::UTF_8 if defined? Encoding
+Encoding.default_internal  = Encoding::UTF_8 if defined? Encoding
+
 $LOAD_PATH << File.dirname(File.expand_path(__FILE__))
 
 require "bundler/setup"
-Bundler.require
 
 require "socket"
 require "rack"

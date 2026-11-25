@@ -26,6 +26,18 @@ WindowsではデフォルトでEdgeブラウザが使用されます。
 
 ---
 
+## 前提条件
+
+インストール前に、システムに以下のものがインストールされていることを確認してください：
+
+- **Ruby**: コア言語ランタイム。
+- **Ruby 開発ヘッダ**: ネイティブ拡張を持つ Gem (例: `eventmachine`, `nio4r`) のビルドに必要です。
+    - Ubuntu/Debian 系: `sudo apt-get install ruby-dev build-essential`
+    - CentOS/RHEL 系: `sudo yum install ruby-devel`
+- **Bundler**: Gem の依存関係を管理するために使用します (`gem install bundler`)。
+
+---
+
 ## インストール
 
 アプリケーションのGemfileに以下の行を追加します：
@@ -41,6 +53,17 @@ gem 'browser_app_base'
 または、直接インストールします：
 
     $ gem install browser_app_base
+
+### ローカルへのインストール (Vendorizing)
+
+プロジェクト内のローカルディレクトリ（例: `vendor/bundle`）に Gem をインストールしたい場合（プロジェクトの分離や、システム権限が制限されている環境など）、以下のコマンドを使用してください：
+
+```bash
+$ bundle config set --local path 'vendor/bundle'
+$ bundle install
+```
+
+*注意: この方法を使用する場合は、`.gitignore` ファイルに `vendor/bundle` を追加することをお勧めします。*
 
 ---
 
