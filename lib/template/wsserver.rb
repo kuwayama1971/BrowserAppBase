@@ -4,7 +4,6 @@ require "server_app_base"
 require "json"
 require "cgi"
 require "thread"
-require "singleton"
 
 def config_json_hash(json)
   config = {}

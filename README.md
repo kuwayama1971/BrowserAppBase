@@ -26,18 +26,6 @@ On Windows, the Edge browser is used by default.
 
 ---
 
-## Prerequisites
-
-Before installing, ensure you have the following installed on your system:
-
-- **Ruby**: The core language runtime.
-- **Ruby Development Headers**: Required for gems with native extensions (e.g., `eventmachine`, `nio4r`).
-    - On Ubuntu/Debian: `sudo apt-get install ruby-dev build-essential`
-    - On CentOS/RHEL: `sudo yum install ruby-devel`
-- **Bundler**: To manage gem dependencies (`gem install bundler`).
-
----
-
 ## Installation
 
 Add this line to your application's Gemfile:
@@ -53,17 +41,6 @@ And then execute:
 Or install it yourself as:
 
     $ gem install browser_app_base
-
-### Local Installation (Vendorizing)
-
-If you want to install gems into a local directory within your project (e.g., for project isolation or in environments with restricted system permissions), use the following commands:
-
-```bash
-$ bundle config set --local path 'vendor/bundle'
-$ bundle install
-```
-
-*Note: If you use this method, it is recommended to add `vendor/bundle` to your `.gitignore` file.*
 
 ---
 
