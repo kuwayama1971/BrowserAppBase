@@ -2,9 +2,6 @@
 # -*- coding: utf-8 -*-
 $LOAD_PATH << File.dirname(File.expand_path(__FILE__))
 
-require "bundler/setup"
-Bundler.require
-
 require "socket"
 require "rack"
 require "daemons"
@@ -77,6 +74,7 @@ end
 # ポート番号を書き出し（後続処理用）
 port = get_unused_port
 puts "port=#{port}"
+FileUtils.mkdir_p("config")
 File.write("config/port.txt", "#{port}\n")
 
 # index.htmlにポート番号を埋め込む（既存の埋め込みを削除してから挿入）

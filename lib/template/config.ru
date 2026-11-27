@@ -2,6 +2,7 @@
 require "sinatra"
 require "sinatra/contrib"
 require "json"
+require "faye/websocket"
 
 require "./server"
 require "./wsserver"
