@@ -40,7 +40,8 @@ module BrowserAppBase
     FileUtils.mkdir_p "#{dir}/lib/"
     FileUtils.mkdir_p "#{dir}/bin/"
 
-    path = File.dirname(File.expand_path(__FILE__)) + "/../"
+    #path = File.dirname(File.expand_path(__FILE__)) + "/../"
+    path = Gem::Specification.find_by_name("browser_app_base").gem_dir
     Dir.glob("#{path}/lib/template/*") do |f|
       puts "#{f} => #{dir}/lib"
       FileUtils.cp_r f, "#{dir}/lib"
